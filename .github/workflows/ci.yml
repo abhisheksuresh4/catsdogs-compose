@@ -1,0 +1,29 @@
+name: CI
+
+# Runs automatically on every push (any branch) and on pull requests to main
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check the application builds
+        run: npm run build
+
+      - name: Check the Docker image builds
+        run: docker build -t catsdogs-compose-app:ci .
