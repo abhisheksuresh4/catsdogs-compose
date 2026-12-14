@@ -20,6 +20,7 @@ app.get("/", async (req, res) => {
   <body><h1>Cats vs Dogs</h1><p>Votes are stored in MongoDB</p>
   <div class="card"><h2>Cats</h2><p>${count("cats")}</p><form method="POST" action="/vote/cats"><button>Vote Cats</button></form></div>
   <div class="card"><h2>Dogs</h2><p>${count("dogs")}</p><form method="POST" action="/vote/dogs"><button>Vote Dogs</button></form></div>
+  <p><b>Total votes: ${count("cats") + count("dogs")}</b></p>
   <p>Version ${VERSION}</p></body></html>`);
 });
 
